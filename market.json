@@ -1,23 +1,23 @@
 {
   "_comment": "Live market data for the Forward OS / Forward Motion Freight portal. Feeds the dashboard Market Pulse card and the Rate Calculator's suggested-rate button. SCHEMA MUST MATCH the portal reader's BUILTIN_MARKET shape in app/src/App.jsx (mergeMarketData): asOf, blurb, dieselPerGal, spotAllIn, trend(up|down|flat), modality[{type,rpm,yoy}], lanes[{lane,rpm}], commodityRates{}. Missing/malformed fields fall back to builtin per-field. Maintained by Dex (market desk agent) — see _sourcing for what's live vs carried-forward. Deploys to forwardmotionfreight.com/market.json via GitHub Pages.",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-21",
   "updatedBy": "dex",
-  "blurb": "Christmas week, freight's gone dead-slow and the board's light, so don't chase cheap freight just to stay busy. Diesel's down to about $5.02, but don't let a broker use cheaper fuel to shave your linehaul. Van's holding near $3.23 and reefer near $3.67, so hold your rate and keep your trucks moving on good loads only. Salinas to New York produce bounced to about $12.3k to $12.8k a load, so line up your New Year's pickups now.",
-  "dieselPerGal": 5.015,
-  "spotAllIn": 3.53,
-  "trend": "flat",
+  "blurb": "It's that slow stretch between Christmas and New Year's, so don't let a light board talk you cheap: rates ran strong right into the holiday, and diesel down to about $4.79 is no reason to give up linehaul. Rest the truck or take only good loads, line up next week's freight now, and before you sign anything for January, know your number, because van rates usually cool off after the holidays.",
+  "dieselPerGal": 4.786,
+  "spotAllIn": 3.83,
+  "trend": "up",
   "modality": [
     {
       "type": "Dry Van",
-      "rpm": "$3.23"
+      "rpm": "$3.22"
     },
     {
       "type": "Reefer",
-      "rpm": "$3.67"
+      "rpm": "$3.64"
     },
     {
       "type": "Flatbed",
-      "rpm": "$3.57"
+      "rpm": "$3.59"
     },
     {
       "type": "LTL",
@@ -45,23 +45,23 @@
     }
   ],
   "commodityRates": {
-    "General Dry Freight": 3.23,
-    "Frozen Seafood/Poultry": 3.67,
-    "Fresh Produce": 3.67,
-    "Coiled Steel": 3.57,
+    "General Dry Freight": 3.22,
+    "Frozen Seafood/Poultry": 3.64,
+    "Fresh Produce": 3.64,
+    "Coiled Steel": 3.59,
     "High-Value Electronics": 2.6
   },
   "_sourcing": {
-    "status": "TWENTY-SIXTH cycle with direct egress blocked (eia.gov, dat.com, fred, ajot.com, bluebookservices.com, buttondown.com WebFetch blocked; WebSearch and the USDA S3 mirror work). 2026-12-22: asOf ADVANCED 2026-12-07 -> 2026-12-14 because EIA diesel for week ending 12/14, DAT week 50 (Dec 5-11) and USDA truck rates (Tue 12/15) were found. EIA and DAT figures come from WebSearch result text of trade-press republications, not primary pages, so confidence is medium. EIA week ending 12/21 and DAT week 51 NOT found (Christmas-week publishing lag; USDA 20261223 returned 403). asOf reflects the diesel print; DAT modality reflects the week ending 12/11; USDA lanes reflect Tue 12/15.",
-    "dieselPerGal": "LIVE via secondary sources: $5.015/gal, EIA week ending 2026-12-14, down 27.1 cents w/w (prior 12/07 $5.286), seventh straight weekly decline, lowest weekly average since week of July 20, still +$1.408 y/y. Search-result text from trade press (CCJ/FleetOwner/Logistics Management family). Medium-high confidence. One Logistics Management result showed $4.596 for 12/19 but its earlier weekly figures do not match EIA, so it was REJECTED as unreliable. The 12/21 EIA print was not found; value is one week old.",
-    "trend": "FLAT is a judgment call, not a sourced field. Basis: DAT all-in van $3.23 (+4c), reefer $3.67 (+1c), flatbed $3.57 (flat); three-equipment average ~$3.49 vs ~$3.51 prior, essentially unchanged; diesel falling sharply; Salinas->NY produce +7%, Yakima apples/pears down 5-6%. Low-medium confidence.",
-    "spotAllIn": "CARRIED FORWARD, NOT re-verified ($3.53/mi, FreightWaves NTI ~10/3, ~11 weeks stale). SONAR paywalled; no clean dated national all-in found. Different blend than DAT van all-in; low confidence, needs refresh.",
-    "modality": "LIVE via secondary source (DAT 7-day national average broker-to-carrier spot rates, linehaul + fuel surcharge, week 50, Dec 5-11 2026, per AJOT report text in search results): Dry Van $3.23 (+4c; linehaul $2.53, highest weekly of 2026), Reefer $3.67 (+1c), Flatbed $3.57 (about flat). Medium confidence (AJOT page not opened; fetch blocked). Search noted prior-week figures conflict across sources, so weekly changes should be checked against DAT. yoy still ABSENT on Dry Van/Reefer/Flatbed: only monthly y/y found (Nov: +43% to +46%), no weekly y/y. LTL (+12.5% GRI) and Intermodal ($1.39, -5%) CARRIED FORWARD, no newer source.",
-    "commodityRates": "In sync with modality: General Dry Freight 3.23 (dry van), Frozen Seafood/Poultry 3.67 and Fresh Produce 3.67 (reefer), Coiled Steel 3.57 (flatbed). High-Value Electronics 2.60 CARRIED FORWARD (no source).",
-    "lanes": "Salinas, CA -> New York (produce reefer): LIVE (USDA AMS FVWTRK dated Dec 16, prices for Tue Dec 15, via S3 mirror 20261216-fvwtrk.pdf, parsed with pdftotext), Salinas-Watsonville to New York range $12,335-12,790 per load, +7% w/w, Adequate; lane string $12.3k-$12.8k. Yakima, WA -> Northeast (reefer): LIVE (same report, apples and pears): New York mostly $11,400-12,100 (-6%), Boston mostly $11,700-12,500 (-5%); combined span $11.4k-$12.5k, Adequate. Memphis -> Atlanta CARRIED, old range, no sourceable update. USDA 20261223 returned 403 (not yet published).",
-    "blurb": "Rewritten for Christmas week: freight dead-slow, light board, don't chase cheap freight, don't let falling fuel (5.015) erode linehaul, van 3.23 / reefer 3.67 holding, Salinas->NY back up to ~$12.3k-$12.8k, line up New Year's pickups. Holiday-slowdown and New Year's comments are general coaching, not sourced forecasts. DAT forecast (search result) calls Dec 20-Jan 2 historically strong for spot rates with a January lull after; flatbed late-December shutdowns a downside risk (medium confidence).",
-    "directionalCaveatUnverified": "(1) Diesel $5.015 is the EIA 12/14 print via secondary press; the 12/21 print was not found. (2) DAT modality is week 50 (through 12/11) via search-result text; week 51 not found; weekly numbers can be revised and sources conflict on prior-week values. (3) spotAllIn is ~10/3 and stale. (4) Salinas/Yakima rates are USDA per-load, not $/mi; Salinas->NY is a single printed range for the Salinas-Watsonville commodity group. (5) Memphis->Atlanta is an old carried range. (6) Trend=flat is a judgment. (7) LTL, Intermodal, Electronics carried. (8) asOf 2026-12-14 matches the diesel print; DAT is 12/11 and USDA lanes 12/15, within days of asOf but not identical."
+    "status": "TWENTY-SEVENTH cycle with direct egress blocked (WebSearch and the USDA S3 mirror work; thetrucker.com and freightwaves.com WebFetch also failed to resolve). 2026-12-29: asOf ADVANCED 2026-12-14 -> 2026-12-21 on EIA diesel for week ending 12/21 and DAT week 51 (Dec 12-18). All figures except USDA lanes come from WebSearch result text, not opened primary pages, so confidence is medium at best. EIA 12/28 and DAT week 52 (Dec 19-25) NOT found (holiday publishing lag).",
+    "dieselPerGal": "LIVE via secondary sources: $4.786/gal, EIA week ending 2026-12-21, down 22.9 cents w/w (12/14 $5.015), eighth straight weekly decline. Consistent across several search results (Blue Book and EIA-series republishers) and reconciles arithmetically with the prior series. Medium-high confidence. The 12/28 print was not found.",
+    "trend": "UP is a judgment call, not a sourced field. Basis: DAT week 51 reported all three equipment types up w/w (van +3c, reefer +1c, flatbed +5c) with van and reefer linehaul at 2026 highs; NTI reported at a record. Against the values previously shown in this file, van and reefer are 1c and 3c lower because of apparent revisions to week 50. Diesel is falling, and DAT forecasts van linehaul easing into late January. Describes the pre-Christmas week, not this week. Low-medium confidence.",
+    "spotAllIn": "UPDATED, replaces the ~10/3 carried value of 3.53: $3.83/mi all-in, FreightWaves SONAR National Truckload Index as of Wed 2026-12-23, reported as a record high, up about 5c w/w (search-result text; article not opened). Low-medium confidence: the results do not say whether this is the daily or 7-day measure, and reported prior records ($3.80 vs a $4.01 daily) use different bases. Other mid-December NTI readings were $3.77-$3.79, consistent in level. Different blend than DAT equipment averages.",
+    "modality": "LIVE via secondary source (DAT 7-day national average spot rates incl. fuel, week 51, Dec 12-18 2026, AJOT report text in search results): Dry Van $3.22 (+3c; linehaul $2.55), Reefer $3.64 (+1c; linehaul $2.90), Flatbed $3.59 (+5c; linehaul $2.79). Stated w/w changes imply week 50 was revised to van $3.19, reefer $3.63, flatbed $3.54 (we had $3.23/$3.67/$3.57). Medium confidence. yoy left ABSENT: only LINEHAUL y/y found (van +31%, reefer +28%, flatbed +32%), which would mislead next to all-in rpm. LTL (+12.5% GRI) and Intermodal ($1.39, -5%) CARRIED FORWARD, no newer source.",
+    "commodityRates": "In sync with modality: General Dry Freight 3.22 (dry van), Frozen Seafood/Poultry 3.64 and Fresh Produce 3.64 (reefer), Coiled Steel 3.59 (flatbed). High-Value Electronics 2.60 CARRIED FORWARD (no source).",
+    "lanes": "ALL CARRIED FORWARD. Salinas->NY $12.3k-$12.8k and Yakima->Northeast $11.4k-$12.5k are from the USDA AMS FVWTRK for Tue 2026-12-15 (two weeks old). The 20261223 mirror file returns 200 but is byte-identical to the 20261216 report, so it adds nothing; 20261224 and 20261230 returned 403. Memphis->Atlanta is an old carried range.",
+    "blurb": "Rewritten for the Christmas-to-New-Year week. 'Rates ran strong into the holiday' rests on DAT week 51 and NTI 12/23; diesel on EIA 12/21; 'van usually cools after the holidays' on DAT seasonal commentary and forecast. Light-board and line-up-next-week lines are general coaching, not sourced.",
+    "directionalCaveatUnverified": "(1) Diesel $4.786 is the EIA 12/21 print via secondary sources; 12/28 not found. (2) DAT is week 51 (through 12/18); week 52 not found; numbers get revised. (3) spotAllIn $3.83 (12/23) has an unconfirmed daily/7-day basis and is dated after asOf. (4) Salinas/Yakima are USDA per-load rates from 12/15, carried. (5) Memphis->Atlanta is an old carried range. (6) Trend=up is a judgment about the pre-Christmas week. (7) LTL, Intermodal, Electronics carried."
   },
-  "refreshAttempted": "2026-12-22",
-  "refreshBlockers": "Egress 2026-12-22: eia.gov, dat.com, ajot.com, bluebookservices.com, fred.stlouisfed.org, buttondown.com direct fetch blocked; only WebSearch result text usable, so EIA and DAT figures are secondary-source. S3 USDA mirror works for Wednesday-dated files (20261216 = 200, 20261223 = 403, not yet published). Could NOT: find EIA week ending 12/21, find DAT week 51, refresh NTI spotAllIn, source Memphis->Atlanta, LTL, Intermodal, or yoy values. Allowing eia.gov, dat.com, ajot.com, bluebookservices.com and fred.stlouisfed.org would make this file fully live from primary sources."
+  "refreshAttempted": "2026-12-29",
+  "refreshBlockers": "2026-12-29: direct fetch of primary and trade sites blocked, so EIA, DAT and NTI figures are secondary search-result text. Could NOT find EIA week ending 12/28 or DAT week 52; no new USDA truck report; could not source Memphis->Atlanta, LTL, Intermodal, Electronics, or all-in yoy. Allowing eia.gov, dat.com, ajot.com, freightwaves.com, thetrucker.com and bluebookservices.com in the network settings would let these be checked at the source."
 }
